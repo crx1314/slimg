@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d0b">
+<title>PNG 转 WebP 批量转换，离线不上传 | 瘦图 Slimg</title>
+<meta name="description" content="把 PNG 批量转成 WebP：体积更小、适合网页与公众号，用瘦图 Slimg 在浏览器本地完成，免费开源、不上传、无水印。">
+<meta name="keywords" content="PNG转WebP,PNG转WebP批量,在线转WebP,WebP转换器,图片格式转换,PNG压缩,WebP转换不上传,png to webp,convert png to webp offline">
+<link rel="canonical" href="https://crx1314.github.io/slimg/png-to-webp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="瘦图 Slimg">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="PNG 转 WebP 批量转换，离线不上传">
+<meta property="og:description" content="同样的画面，更小的体积。拖入 PNG、输出选 WebP，浏览器本地转换，无需登录、无水印。">
+<meta property="og:url" content="https://crx1314.github.io/slimg/png-to-webp.html">
+<meta property="og:image" content="https://crx1314.github.io/slimg/assets/og-cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PNG 转 WebP 批量转换，离线不上传">
+<meta name="twitter:description" content="拖入 PNG、输出选 WebP，对比画质后直接下载或 ZIP 打包，全程本地处理。">
+<meta name="twitter:image" content="https://crx1314.github.io/slimg/assets/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0d0b'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23d8ff3e' stroke-width='6'/%3E%3Cpath d='M16 32h32M32 16v32' stroke='%230b0d0b' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d8ff3e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/guide.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"如何把 PNG 批量转换成 WebP","description":"使用瘦图 Slimg 在浏览器本地把 PNG 图片转换成 WebP，不上传文件。","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"瘦图 Slimg（浏览器离线图片转换工具）"}],"step":[{"@type":"HowToStep","position":1,"name":"拖入 PNG 图片","text":"打开瘦图 Slimg，把一张或多张 PNG 图片拖进页面。","url":"https://crx1314.github.io/slimg/"},{"@type":"HowToStep","position":2,"name":"把输出格式选为 WebP","text":"在输出格式中选择 WebP，按需调整尺寸或目标 KB。","url":"https://crx1314.github.io/slimg/"},{"@type":"HowToStep","position":3,"name":"对比体积并下载","text":"检查转换前后的画面与文件大小，满意后下载单张或 ZIP 打包。","url":"https://crx1314.github.io/slimg/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"批量把 PNG 转 WebP 会上传文件吗？","acceptedAnswer":{"@type":"Answer","text":"不会。瘦图 Slimg 是纯前端单文件工具，所有转换在浏览器本地完成，页面禁止网络请求。"}},{"@type":"Question","name":"PNG 转 WebP 后透明背景还在吗？","acceptedAnswer":{"@type":"Answer","text":"在支持 Canvas WebP 的浏览器里，带透明通道的 PNG 转 WebP 会保留透明区域。建议转换后先用对比预览确认边缘与透明效果。"}},{"@type":"Question","name":"WebP 有什么缺点？","acceptedAnswer":{"@type":"Answer","text":"WebP 在现代浏览器和主流平台支持良好，但部分老旧软件、打印店或报名系统只接受 JPG/PNG。遇到只收 JPG/PNG 的场合，请保留原 PNG 或另外导出 JPG/PNG。"}},{"@type":"Question","name":"转换后画质会变差吗？","acceptedAnswer":{"@type":"Answer","text":"WebP 支持无损与有损编码；Slimg 用浏览器编码器导出 WebP，适合网页与分享场景。如果要长期存档或二次修图，建议保留原始 PNG。"}}]}]}
+</script>
+</head>
+<body>
+<div class="top-rule"></div>
+<header class="wrap masthead">
+  <a class="brand" href="./">
+    <span class="brand-mark">S</span>
+    <span class="brand-copy"><strong>瘦图 Slimg</strong><small>OFFLINE IMAGE CONVERTER</small></span>
+  </a>
+  <nav class="mast-links" aria-label="页面导航">
+    <a href="./">打开工具 ↗</a>
+    <a href="compress-image-to-100kb.html">压到 100 KB</a>
+    <a href="https://github.com/crx1314/slimg" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">GUIDE 02 · PNG → WEBP</p>
+      <h1>PNG 转 <em>WebP</em><span class="h1-sub">同样的画面，更小的体积。</span></h1>
+      <p class="lede">网页配图、公众号封面、商品详情图用 PNG 常常太大。<strong>PNG 转 WebP</strong> 能在画质基本不变的前提下缩小文件，而且不用把素材上传到任何在线转换站——在 Slimg 里拖进去、选 WebP、下载就完事。</p>
+      <div class="actions">
+        <a class="btn primary" href="./">打开 Slimg，转 WebP →</a>
+        <a class="btn" href="compress-image-to-100kb.html">需要压到 100 KB？</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="assets/screenshot-desktop.png" alt="瘦图 Slimg 桌面端批量图片压缩与格式转换界面" loading="lazy">
+      <figcaption>支持批量处理：多张 PNG 可以一起转成 WebP，再打包下载。</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-num">01 / STEPS</span><h2>三步把 PNG 批量转成 WebP</h2></div>
+    <div class="steps">
+      <article class="step"><h3>拖入 PNG</h3><p>打开 Slimg，把一张或多张 PNG 拖进页面；也支持 JPG、WebP、GIF、BMP、AVIF 混合处理。</p></article>
+      <article class="step"><h3>输出格式选 WebP</h3><p>把输出格式设为 WebP；需要更小体积时可以同时改尺寸或填一个目标 KB。</p></article>
+      <article class="step"><h3>对比体积再下载</h3><p>看看转换前后的画面和大小变化，满意后单张下载，或把整批结果打包成 ZIP。</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-num">02 / PNG VS WEBP</span><h2>什么时候适合转 WebP</h2></div>
+    <table class="compare">
+      <thead><tr><th>对比项</th><th>PNG</th><th>WebP</th></tr></thead>
+      <tbody>
+        <tr><td>文件体积</td><td>无损，但图片常偏大</td><td>通常明显更小，适合网页</td></tr>
+        <tr><td>透明背景</td><td>支持</td><td>支持</td></tr>
+        <tr><td>兼容性</td><td>几乎所有软件和平台</td><td>现代浏览器和主流平台基本支持</td></tr>
+        <tr><td>适合场景</td><td>源文件、存档、只收 PNG 的系统</td><td>网页、公众号、商品图、分享传播</td></tr>
+      </tbody>
+    </table>
+    <p class="note-box">如果报名系统、打印店或客户明确要求 PNG/JPG，就别硬交 WebP。保留原始 PNG，把 WebP 当作发布版本使用。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-num">03 / FAQ</span><h2>常见问题</h2></div>
+    <div class="faq">
+      <details open><summary>批量把 PNG 转 WebP 会上传文件吗？</summary><p>不会。瘦图 Slimg 是纯前端单文件工具，所有转换在浏览器本地完成，页面通过 CSP 禁止网络请求。</p></details>
+      <details><summary>PNG 转 WebP 后透明背景还在吗？</summary><p>在支持 Canvas WebP 的浏览器里，带透明通道的 PNG 转 WebP 会保留透明区域。建议转换后先用对比预览确认边缘与透明效果。</p></details>
+      <details><summary>WebP 有什么缺点？</summary><p>WebP 在现代浏览器和主流平台支持良好，但部分老旧软件、打印店或报名系统只接受 JPG/PNG。遇到只收 JPG/PNG 的场合，请保留原 PNG 或另外导出 JPG/PNG。</p></details>
+      <details><summary>转换后画质会变差吗？</summary><p>WebP 支持无损与有损编码；Slimg 用浏览器编码器导出 WebP，适合网页与分享场景。如果要长期存档或二次修图，建议保留原始 PNG。</p></details>
+    </div>
+  </section>
+
+  <aside class="promo">
+    <div>
+      <h3>更多免费离线工具</h3>
+      <p>一页简历 OnePage Resume：不登录、不付费、无水印导出的 A4 简历工作台，3 套 ATS 友好模板，同样在浏览器本地运行。</p>
+    </div>
+    <div class="promo-actions">
+      <a href="https://crx1314.github.io/onepage-resume/">打开 OnePage Resume ↗</a>
+      <a class="star" href="https://github.com/crx1314/slimg" target="_blank" rel="noopener">★ Star Slimg on GitHub</a>
+    </div>
+  </aside>
+</main>
+<footer class="wrap site-foot">
+  <div>瘦图 Slimg · 100% 本地压图与转格式，不上传、无水印 · MIT License</div>
+  <div><a href="./">主工具</a> · <a href="compress-image-to-100kb.html">压到 100 KB 指南</a> · <a href="https://github.com/crx1314" target="_blank" rel="noopener">更多免费离线工具</a></div>
+</footer>
+</body>
+</html>
