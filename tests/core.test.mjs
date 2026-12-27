@@ -159,7 +159,10 @@ test('index.html has no external runtime dependencies or telemetry', () => {
   assert.match(html, /connect-src 'none'/);
   assert.match(html, /default-src 'none'/);
   assert.doesNotMatch(html, /<script[^>]+src=/i);
-  assert.doesNotMatch(html, /<link[^>]+href=["']https?:/i);
+  // Canonical metadata is allowed; stylesheets/preloads/external links are not.
+  assert.doesNotMatch(html, /<link(?![^>]*rel=["']canonical["'])[^>]+href=["']https?:/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/crx1314\.github\.io\/slimg\/">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/crx1314\.github\.io\/slimg\/assets\/og-cover\.png">/);
   assert.doesNotMatch(html, /@import\s+url/i);
   assert.doesNotMatch(html, /\bfetch\s*\(/);
   assert.doesNotMatch(html, /XMLHttpRequest/);

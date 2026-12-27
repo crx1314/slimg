@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crx1314.github.io/slimg/sitemap.xml

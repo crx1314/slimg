@@ -1,16 +1,33 @@
 # 瘦图 Slimg
 
+[![Tests](https://github.com/crx1314/slimg/actions/workflows/test.yml/badge.svg)](https://github.com/crx1314/slimg/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-d8ff3e.svg)](LICENSE)
+[![在线使用](https://img.shields.io/badge/%E2%96%B6_%E5%9C%A8%E7%BA%BF%E7%9B%B4%E6%8E%A5%E7%94%A8-Try_in_Browser-d8ff3e)](https://crx1314.github.io/slimg/)
+[![Single file](https://img.shields.io/badge/%E5%8D%95%E6%96%87%E4%BB%B6-HTML-1b2118)]()
+[![No upload](https://img.shields.io/badge/%E4%B8%8D%E4%B8%8A%E4%BC%A0-100%25_%E6%9C%AC%E5%9C%B0-1b2118)]()
+
 **把图片压小，画质别糊弄。**
+
+[**▶ 立即在线使用（不用安装、不上传）→**](https://crx1314.github.io/slimg/) · [下载单文件 HTML](https://github.com/crx1314/slimg/releases/latest) · [English](README.md)
+
+<img src="assets/demo.gif" width="880" alt="瘦图 Slimg 演示：载入样片、压到 100 KB 以内、拖动滑杆对比前后画质">
 
 瘦图 Slimg 是一个**单文件、零依赖、100% 离线**的批量图片压缩与格式转换工具。把 JPG / PNG / WebP / GIF / BMP / AVIF 拖进页面，选格式、拉画质、限最长边，或者直接说“每张不超过 200 KB”，它就在你的浏览器里当场压完：前后对比、单张下载、打包 ZIP 一步到位。
 
 不上传、不登录、不排队、不限次数、没有水印。断网也能用，图片一张都不会离开你的电脑。
 
-<p>
-  <code>MIT License</code> · <code>单文件应用</code> · <code>零运行时依赖</code> · <code>无账号 / 无网络请求 / 无水印</code>
-</p>
+## 为什么不直接用 TinyPNG / iLoveIMG？
 
-![瘦图 Slimg 桌面工作台](assets/screenshot-desktop.png)
+| | 瘦图 Slimg | 常见在线压图工具（TinyPNG / iLoveIMG） |
+| --- | --- | --- |
+| 价格 | 免费开源（MIT），没有付费档 | 免费额度有限，量大要订阅 |
+| 图片去哪 | 只在你的浏览器内存里，永不上传 | 上传到厂商服务器处理 |
+| 批量与每日限制 | 单次最多 80 张，没有每日次数限制 | 免费档通常有单次或每日上限 |
+| 指定目标大小 | 内置“压到每张不超过 N KB”，自动搜画质和尺寸 | 通常要手调，或没有该功能 |
+| 全部打包 ZIP | 内置 | 往往受限或要付费 |
+| 断网可用 | 一个 HTML 文件，离线照用 | 必须联网 |
+
+*第三方名称归其各自所有者；竞品功能与价格可能变化。如果你需要保留 EXIF/ICC、解码 HEIC 或接入云端流水线，请使用专业工具——Slimg 刻意只做“本地、轻量、压图”这一件事。*
 
 ## 适合人群
 
@@ -89,7 +106,11 @@ python3 -m http.server 8080
 
 ### 在线使用
 
-仓库启用 GitHub Pages 后可直接访问：<https://crx1314.github.io/slimg/>。页面本身不发起任何网络请求，打开后即使断网也能继续压图。
+直接打开 <https://crx1314.github.io/slimg/> 即可，不用安装，也不会上传图片。页面加载完成后不再发起任何网络请求，断网后仍能继续压图。
+
+### 下载单文件
+
+到 [Releases](https://github.com/crx1314/slimg/releases/latest) 下载 `Slimg-v1.0.0.html`，双击打开就能用——就一个文件。
 
 ### 克隆到本地
 
@@ -210,8 +231,9 @@ pip install playwright
 python -m playwright install chromium
 python tests/e2e.py                   # 或 npm run test:e2e
 
-# 3. 重新生成 README 截图
-python tests/screenshots.py
+# 3. 重新生成 README 截图、演示 GIF 和社交封面（需要 Pillow）
+pip install pillow
+python tests/make_growth_assets.py
 ```
 
 Linux / CI 环境设置 `PLAYWRIGHT_USE_BUNDLED=1` 可直接使用 Playwright 自带的 Chromium；`.github/workflows/test.yml` 已按此配置 GitHub Actions。
@@ -221,7 +243,9 @@ Linux / CI 环境设置 `PLAYWRIGHT_USE_BUNDLED=1` 可直接使用 Playwright �
 ```text
 slimg/
 ├── index.html              # 单文件应用（CSS + 核心引擎 + 交互全部内联）
-├── assets/                 # README 截图
+├── assets/                 # README 截图、demo.gif 与社交封面
+│   ├── demo.gif
+│   ├── og-cover.png
 │   ├── screenshot-desktop.png
 │   ├── screenshot-compare.png
 │   ├── screenshot-target.png
@@ -229,7 +253,9 @@ slimg/
 ├── tests/
 │   ├── core.test.mjs       # 核心纯函数单元测试
 │   ├── e2e.py              # Chromium 端到端回归
-│   └── screenshots.py      # 重新生成截图
+│   ├── screenshots.py      # 重新生成截图
+│   └── make_growth_assets.py  # 重新生成 demo.gif + og-cover.png
+├── robots.txt / sitemap.xml
 ├── .github/                # Actions 工作流、Issue / PR 模板
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
@@ -265,6 +291,12 @@ slimg/
 - 使用者应自行确保对处理的图片拥有合法权利，并自行确认输出文件满足目标平台或机构的尺寸、格式与质量要求；不得利用本工具处理违法违规或侵权内容。
 
 如果你同意以上内容，欢迎使用、Fork 并参与改进。
+
+## 给个项目点个 Star
+
+如果瘦图帮你省下了一次上传、一点额度或一笔订阅费，欢迎**点个 Star**，让更多人能搜到它；也可以把[在线地址](https://crx1314.github.io/slimg/)发给还在和在线压图工具较劲的朋友。
+
+[![GitHub stars](https://img.shields.io/github/stars/crx1314/slimg?style=social)](https://github.com/crx1314/slimg)
 
 ## License
 

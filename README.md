@@ -1,6 +1,16 @@
 # Slimg · 瘦图
 
+[![Tests](https://github.com/crx1314/slimg/actions/workflows/test.yml/badge.svg)](https://github.com/crx1314/slimg/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-d8ff3e.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/%E2%96%B6_Live_Demo-Try_in_Browser-d8ff3e)](https://crx1314.github.io/slimg/)
+[![Single file](https://img.shields.io/badge/single--file-HTML-1b2118)]()
+[![No upload](https://img.shields.io/badge/no_upload-100%25_local-1b2118)]()
+
 **Shrink your images. Keep them sharp.**
+
+[**▶ Try Slimg online →**](https://crx1314.github.io/slimg/) · [Download the standalone HTML](https://github.com/crx1314/slimg/releases/latest) · [中文说明](README.zh-CN.md)
+
+<img src="assets/demo.gif" width="880" alt="Slimg demo: drop sample images, compress under 100 KB, drag the before/after slider">
 
 > **中文简介**：瘦图 Slimg 是一个单文件、零依赖、100% 离线的批量图片压缩与格式转换工具。拖入 JPG / PNG / WebP / GIF / BMP / AVIF，选输出格式和画质，或直接设定“每张不超过 N KB”，在浏览器里当场压完：前后对比、单张下载、打包 ZIP，不上传、不登录、无水印、断网可用。完整中文说明见 [README.zh-CN.md](README.zh-CN.md)。
 
@@ -8,11 +18,18 @@ Slimg is a **single-file, zero-dependency, 100% offline** batch image compressor
 
 No uploads, no sign-up, no queues, no daily quotas, no watermarks. It works with your network cable unplugged, and not a single image leaves your computer.
 
-<p>
-  <code>MIT License</code> · <code>Single-file app</code> · <code>Zero runtime dependencies</code> · <code>No account / No network requests / No watermark</code>
-</p>
+## Why not just use TinyPNG or iLoveIMG?
 
-![Slimg desktop workspace](assets/screenshot-desktop.png)
+| | Slimg | Typical online image compressor (TinyPNG / iLoveIMG) |
+| --- | --- | --- |
+| Price | Free and MIT-licensed, no paid tier | Free tier with limits; paid plans for higher volume |
+| Where your images go | Never leave browser memory | Uploaded to the vendor's servers |
+| Batch & daily cap | Up to 80 images per batch, no daily quota | Free-tier batch or daily limits |
+| Target file size | Built in — set “under N KB” and it searches quality + dimensions | Usually manual, or not available |
+| ZIP of all results | Built in | Often limited or paywalled |
+| Offline | Works offline as one HTML file | Needs a network connection |
+
+*Third-party names are trademarks of their owners; competitor features and pricing can change. If you need EXIF/ICC preservation, HEIC decoding, or cloud pipelines, use a dedicated professional tool — Slimg deliberately stays small and local.*
 
 ## Who is it for
 
@@ -91,7 +108,11 @@ python3 -m http.server 8080
 
 ### Use it online
 
-Once GitHub Pages is enabled for this repository, the app is available at <https://crx1314.github.io/slimg/>. The page makes no network requests, so it keeps working even if you go offline after loading it.
+Open <https://crx1314.github.io/slimg/> — nothing to install, and no file is uploaded. After the page loads it makes no network requests, so it keeps working even if you go offline.
+
+### Download the standalone HTML
+
+Grab `Slimg-v1.0.0.html` from [Releases](https://github.com/crx1314/slimg/releases/latest), double-click it, and start compressing. One file, no install.
 
 ### Clone locally
 
@@ -212,8 +233,9 @@ pip install playwright
 python -m playwright install chromium
 python tests/e2e.py                   # or npm run test:e2e
 
-# 3. Regenerate README screenshots
-python tests/screenshots.py
+# 3. Regenerate README screenshots, demo GIF and social preview (needs Pillow)
+pip install pillow
+python tests/make_growth_assets.py
 ```
 
 On Linux / CI set `PLAYWRIGHT_USE_BUNDLED=1` to launch Playwright's bundled Chromium directly; `.github/workflows/test.yml` already does this for GitHub Actions.
@@ -223,7 +245,9 @@ On Linux / CI set `PLAYWRIGHT_USE_BUNDLED=1` to launch Playwright's bundled Chro
 ```text
 slimg/
 ├── index.html              # single-file app (CSS + core engine + UI inline)
-├── assets/                 # README screenshots
+├── assets/                 # README screenshots, demo.gif & social cover
+│   ├── demo.gif
+│   ├── og-cover.png
 │   ├── screenshot-desktop.png
 │   ├── screenshot-compare.png
 │   ├── screenshot-target.png
@@ -231,7 +255,9 @@ slimg/
 ├── tests/
 │   ├── core.test.mjs       # pure-function unit tests
 │   ├── e2e.py              # Chromium end-to-end regression
-│   └── screenshots.py      # regenerate README images
+│   ├── screenshots.py      # regenerate README screenshots
+│   └── make_growth_assets.py  # regenerate demo.gif + og-cover.png
+├── robots.txt / sitemap.xml
 ├── .github/                # Actions workflow, issue / PR templates
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
@@ -265,6 +291,12 @@ This tool is provided “AS IS”, without warranty of any kind, express or impl
 - Re-encoding strips EXIF / GPS / ICC metadata. Use professional tools and consult a qualified professional for archiving, print production, forensics, or compliance work that depends on that metadata.
 - The authors and contributors are not liable for any direct, indirect, incidental, or consequential damages (including data loss, image-quality loss, business loss, or third-party claims) arising from the use of or inability to use this tool.
 - You are responsible for holding the legal rights to the images you process and for confirming that your outputs meet the size, format, and quality requirements of your target platform. Do not use this tool for unlawful or infringing content.
+
+## Star Slimg
+
+If Slimg saved you an upload, a quota, or a subscription, **give it a star** so more people can find it — and send the [live link](https://crx1314.github.io/slimg/) to someone still wrestling with an online compressor.
+
+[![GitHub stars](https://img.shields.io/github/stars/crx1314/slimg?style=social)](https://github.com/crx1314/slimg)
 
 ## License
 

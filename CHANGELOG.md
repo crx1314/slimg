@@ -25,3 +25,8 @@
 
 - 11 项核心单元测试（格式映射、缩放规划、文件分类、文件名去重、CRC32 / ZIP 结构、字节格式化、输入校验、离线与 CSP 静态检查）。
 - Chromium 浏览器端到端回归：CSP 拦截网络请求、样片压缩、对比弹窗、目标 100 KB、JPEG + 1280 缩放、单张下载、ZIP 完整性校验、跳过 / 损坏图提示、移除、移动端无横向溢出。
+
+### 文档与发现
+
+- 中英双语 README 增加演示 GIF、与在线压图工具的对比表、在线入口 / 单文件下载说明与 Star 引导。
+- 页面补充 canonical、Open Graph、Twitter Card 与 JSON-LD 元数据；新增 `robots.txt`、`sitemap.xml`、IndexNow 校验文件与 1280×640 社交封面 `assets/og-cover.png`。
